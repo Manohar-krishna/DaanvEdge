@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f5">
+  <meta name="description" content="Explore IPL player profiles, batting and bowling records, and head-to-head comparisons in DaanvEdge.">
+  <title>Player Chat · DaanvEdge</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 19v-5m7 5V9m7 10V4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15 15 4.2 4.2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 18.5 3.5 21v-5A4 4 0 0 1 3 14V7.5A3.5 3.5 0 0 1 6.5 4h11A3.5 3.5 0 0 1 21 7.5v7a4 4 0 0 1-4 4H5Z"/><path d="M7.5 9.5h9m-9 4h5.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m4 11 16-7-7 16-2.4-6.6L4 11Zm6.6 2.4L20 4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path d="M7 19v-5m5 5V9m5 10v-9M4 5h16"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="DaanvEdge home">
+      <span class="brand-mark"><svg class="icon"><use href="#i-bars"/></svg></span>
+      <span>Daanv<span class="brand-edge">Edge</span></span>
+    </a>
+    <div class="top-context">IPL analytics</div>
+    <div class="top-actions">
+      <button class="coverage" type="button" id="coverage-button"><svg class="icon"><use href="#i-database"/></svg><span id="coverage-label">IPL 2009–2025</span></button>
+      <a class="mobile-chat" href="#player-chat"><svg class="icon"><use href="#i-chat"/></svg> Chat</a>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Player directory">
+      <div class="directory">
+        <h2>Players</h2>
+        <div class="search-box">
+          <svg class="icon"><use href="#i-search"/></svg>
+          <input id="player-search" type="search" placeholder="Find a player" aria-label="Find a player" autocomplete="off" disabled />
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+        <p class="directory-label" id="directory-label">Featured players</p>
+        <div class="player-list" id="player-list" aria-labelledby="directory-label"></div>
+      </div>
+      <button id="definitions-button" class="data-notes" type="button"><svg class="icon"><use href="#i-info"/></svg> Data &amp; definitions</button>
+    </aside>
+
+    <main class="main-panel" id="player-profile" aria-label="Player profile">
+      <div class="bread"><span>Players</span><svg class="icon"><use href="#i-chevron"/></svg><span id="crumb-player">Virat Kohli</span></div>
+      <div id="load-state" class="load-state">
+        <p id="load-message" role="status">Loading IPL player records…</p>
+        <button type="button" id="retry-load" class="retry-load" hidden>Retry loading</button>
+      </div>
+      <div id="player-content" hidden></div>
+    </main>
+
+    <aside class="chat-panel" id="player-chat" aria-labelledby="chat-title">
+      <header class="chat-header">
+        <span class="chat-mark"><svg class="icon"><use href="#i-chat"/></svg></span>
+        <div><h2 id="chat-title">Player Chat</h2><p id="chat-context">Ask about any IPL player</p></div>
+        <button class="new-chat icon-button" id="new-chat" type="button" aria-label="New conversation" title="New conversation"><svg class="icon"><use href="#i-plus"/></svg></button>
+      </header>
+      <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <div class="chat-footer">
+        <div class="suggestions" id="suggestions" aria-label="Suggested questions"></div>
+        <form class="composer" id="composer">
+          <label class="sr-only" for="question">Ask about a player</label>
+          <textarea id="question" rows="1" maxlength="300" placeholder="Ask about a player…" disabled></textarea>
+          <button type="submit" title="Send question" aria-label="Send question" disabled><svg class="icon"><use href="#i-send"/></svg></button>
+        </form>
+        <p>Answers use the IPL dataset shown above.</p>
+      </div>
+    </aside>
+  </div>
+
+  <dialog id="data-dialog" aria-labelledby="data-title">
+    <div class="dialog-head"><h2 id="data-title">Data &amp; definitions</h2><form method="dialog"><button type="submit" class="icon-button" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></form></div>
+    <p>Statistics come from the DaanvEdge season CSVs. The figures cover regulation innings from 2009 through 2025. A player appearance is counted when the delivery records show a batting or bowling contribution.</p>
+    <dl>
+      <dt>Batting average</dt><dd>Runs divided by dismissals.</dd>
+      <dt>Batting strike rate</dt><dd>Runs per 100 balls faced.</dd>
+      <dt>Bowling economy</dt><dd>Runs conceded per six legal deliveries.</dd>
+      <dt>Innings phases</dt><dd>Powerplay covers overs 1–6, middle overs cover 7–15, and death overs cover 16–20.</dd>
+    </dl>
+    <p class="dialog-credit">Virat Kohli portrait by <a href="https://commons.wikimedia.org/wiki/File:Virat_Kohli_portrait.jpg" target="_blank" rel="noreferrer">Anand Anil</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>. The profile displays a resized crop.</p>
+  </dialog>
+</body>
+</html>
